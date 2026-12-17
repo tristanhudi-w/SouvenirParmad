@@ -6,6 +6,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ShopController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PesananController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,8 @@ Route::view('/styleguide', 'styleguide')->name('styleguide');
 Route::get('/login', [LoginController::class, 'create'])->name('login')->middleware('guest');
 Route::post('/login', [LoginController::class, 'store'])->middleware('guest');
 Route::post('/logout', [LoginController::class, 'destroy'])->name('logout')->middleware('auth');
+Route::get('/pesan', [PesananController::class, 'create']);
+Route::get('/pesan/kota/{id}', [PesananController::class, 'kota']);
 
 /*
 |--------------------------------------------------------------------------
